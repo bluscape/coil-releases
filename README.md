@@ -52,6 +52,8 @@ For Espressif-IDE, the installer can check once a week for newer releases of Coi
 Espressif-IDE, EIM and ESP-IDF, and shows a notification when there is one (Start menu:
 **Check for Coil updates** checks now). To update, run the newest installer.
 
+What changed in each release: [CHANGELOG.md](CHANGELOG.md).
+
 ## Problems and ideas
 
 Open an [issue](../../issues). Please include Coil's version, the chip, the probe (built-in
