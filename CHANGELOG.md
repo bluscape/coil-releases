@@ -2,6 +2,11 @@
 
 What changed in each release of Coil, newest first. Each release's page has its downloads and their SHA-256: [releases](https://github.com/bluscape/coil-releases/releases).
 
+## [0.2.11](https://github.com/bluscape/coil-releases/releases/tag/v0.2.11) (2026-12-01)
+
+- **USB drivers and Zadig, explained.** The [guide](https://coil.zone/guide/#drivers) now says which driver Coil needs (Espressif's USB-JTAG driver, for the ESP32-S3, C6 and C3) and how to fix a board that Windows gave its own WinUSB driver. It also explains why an ESP-Prog needs no Zadig with Coil, while OpenOCD stops with "unable to open ftdi device" until Zadig swaps its driver.
+- **Marketplace tags:** the extension is tagged `zadig` and `drivers` too, so searches for those find it.
+
 ## [0.2.10](https://github.com/bluscape/coil-releases/releases/tag/v0.2.10) (2026-11-30)
 
 - **PlatformIO's first debug session works.** When PlatformIO sets up a session before an environment's first build, it asks GDB to `load` the program instead of flashing it with `monitor program_esp`. `coil-gdb` now finds that build in the project's `.pio\build` folder and flashes it with Coil's flasher, so the session stops in `app_main` like any other. In 0.2.9 that first session failed, and you had to build the environment once first.

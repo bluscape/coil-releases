@@ -2,6 +2,7 @@
 
 usage: py -3 tools/make_changelog.py   (rewrites CHANGELOG.md; run it after adding notes/vX.Y.Z.md)
 """
+import datetime
 import os
 import re
 import subprocess
@@ -17,7 +18,8 @@ def version_key(name):
 def added(path):
     out = subprocess.run(["git", "log", "--diff-filter=A", "--format=%ad", "--date=short", "--", path],
                          capture_output=True, text=True).stdout.split()
-    return out[-1] if out else ""
+    # Notes not committed yet: the release being made today.
+    return out[-1] if out else datetime.date.today().isoformat()
 
 
 parts = [
